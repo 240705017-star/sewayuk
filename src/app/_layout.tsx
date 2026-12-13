@@ -1,18 +1,40 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import {
+  useFonts,
+  Poppins_400Regular,
+  Poppins_500Medium,
+  Poppins_600SemiBold,
+  Poppins_700Bold,
+} from '@expo-google-fonts/poppins';
+import { AuthProvider } from '@/context/AuthContext';
+import { FavoritProvider } from '@/context/FavoritContext';
+import { BookingProvider } from '@/context/BookingContext';
+import { BarangSayaProvider } from '@/context/BarangSayaContext';
+import { ChatProvider } from '@/context/ChatContext';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+export default function RootLayout() {
+  const [loaded] = useFonts({
+    Poppins_400Regular,
+    Poppins_500Medium,
+    Poppins_600SemiBold,
+    Poppins_700Bold,
+  });
 
-SplashScreen.preventAutoHideAsync();
+  if (!loaded) return null;
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <AuthProvider>
+      <FavoritProvider>
+        <BookingProvider>
+          <BarangSayaProvider>
+            <ChatProvider>
+              <StatusBar style="dark" />
+              <Stack screenOptions={{ headerShown: false }} />
+            </ChatProvider>
+          </BarangSayaProvider>
+        </BookingProvider>
+      </FavoritProvider>
+    </AuthProvider>
   );
 }
